@@ -1,0 +1,4 @@
+{
+  "name": "Esp_Droid_Flash",
+  "description": "Android USB OTG firmware flasher for the ESP32 family with pure-Java bootloader protocol, partition CSV compilation, header patching, and verification."
+}

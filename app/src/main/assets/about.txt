@@ -1,0 +1,31 @@
+Esp_Droid_Flash
+Author: Made by MD.Nirob
+Package: com.rootdeck.espdroid.espdroidflash
+Version: 1.0 
+
+Overview:
+Esp_Droid_Flash is an offline-capable native Android USB OTG serial bootloader firmware flasher for Espressif ESP32 and ESP8266 microcontrollers. It writes firmware using the Espressif SLIP protocol directly over Android USB Host OTG without Python, Chaquopy, NDK/JNI, root privileges, or advertising SDKs.
+
+Silicon Support & Verification Status:
+- Primary stub-backed targets (verified against esp-flasher-stub v2.0.0 SHA-256 manifest in JVM/Robolectric unit tests):
+  ESP32, ESP32-S2, ESP32-C3, ESP32-S3, ESP32-C2 (ESP8684), ESP32-C6, ESP32-H2, ESP32-P4 (rev < 300 and >= 300), and ESP8266.
+- Preview / extended targets (provisional registers documented; NOT physically tested on hardware):
+  ESP32-C5, ESP32-C61, ESP32-H21, ESP32-H4, ESP32-S31.
+- Unsupported target:
+  ESP32-E22 is explicitly marked unsupported until upstream esp-flasher-stub and target definitions exist.
+- USB OTG Bridge Families:
+  Silicon Labs CP210x, WCH CH340/CH341/CH9102/CH343, FTDI, Prolific PL2303, and Espressif native CDC/USB-Serial-JTAG.
+- Physical Hardware Status:
+  No physical Android USB-OTG or live ESP32/ESP8266 silicon test runs were executed in the headless build environment. Do not treat unit-test coverage as proof of hardware compatibility.
+
+Privacy & Security:
+- Consent-gated diagnostics: Only after explicit acceptance of the Privacy Policy, diagnostic disclosure and Terms, the app may send a five-field technical compatibility JSON payload (AndroidVersion, Ram-Rom, Storage, otg_available, root_available) over HTTPS to the Supabase collect-diagnostics Edge Function using Supabase Anonymous Auth. The diagnostic JSON payload does not include a name, email, phone number, IMEI, USB serial number, or firmware contents. The separate anonymous Supabase-auth request creates/refreshes an anonymous session; GitHub, GitHub Pages and Supabase can still receive ordinary network connection metadata (including IP address and request time).
+- Persistent consent receipt: After the user separately authorizes it, the app writes Downloads/EspDroidFlash/PrivacyConsent.json. It records the package, policy URL/version, consent categories, accepted status, UTC/local acceptance time and time-zone identifier. The receipt is stored in shared Downloads, not app-private storage, and is not included in Supabase diagnostics. The file is intended to survive uninstall; after reinstall Android storage ownership may require the user to select it through the system document picker. Online policy: https://official-rootdeck.github.io/Esp_DroidFlash_Boards/.
+- Diagnostic log exports strip content:// URIs, file:// URIs, filesystem paths, and USB serial numbers.
+- Board catalog & partition CSV downloads allow HTTPS-only requests restricted to allowlisted GitHub domains.
+
+Third-Party Open Source Licenses:
+- usb-serial-for-android (3.12.0) — MIT License (Copyright 2011-2013 Google Inc.; Copyright 2013 Mike Wakerly)
+- espressif/esp-flasher-stub (v2.0.0) — Dual Apache License 2.0 OR MIT License
+- espressif/esp-serial-flasher reference & ESP-IDF partition schema — Apache License 2.0
+- AndroidX, Jetpack Compose, DataStore, Kotlin Coroutines, OkHttp — Apache License 2.0

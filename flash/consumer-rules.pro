@@ -1,0 +1,13 @@
+# Keep :flash public API, USB driver bridge reflection, and stub data models under R8
+-keep class com.esp.flash.EspFlashManager { *; }
+-keep class com.esp.flash.FlashConfig** { *; }
+-keep class com.esp.flash.FlashRequest** { *; }
+-keep class com.esp.flash.FlashResult** { *; }
+-keep class com.esp.flash.FlashProgress { *; }
+-keep class com.esp.flash.FlashException { *; }
+-keep class com.esp.flash.RecoveryAdvice** { *; }
+-keep class com.esp.flash.chips.** { *; }
+-keep class com.esp.flash.stubs.StubBinary** { *; }
+-keep class com.esp.flash.stubs.StubPlugin** { *; }
+-keep class com.esp.flash.usb.** { *; }
+-keep class com.esp.flash.callbacks.** { *; }

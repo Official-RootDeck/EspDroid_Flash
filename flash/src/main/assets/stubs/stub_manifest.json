@@ -1,0 +1,82 @@
+{
+  "release": "v2.0.0",
+  "source": "https://github.com/espressif/esp-flasher-stub/releases/tag/v2.0.0",
+  "license": "Apache-2.0 OR MIT",
+  "stubs": {
+    "esp32.json": {
+      "sha256": "a6ff782c69ef16f7459cb12de5c4ea55c97457957c8cc7aee669f91627b062b8",
+      "size": 9032,
+      "entry": "0x400a8cf0"
+    },
+    "esp32c2.json": {
+      "sha256": "890fcb27deeb77d3c4076ee1347e86b8bc647ac67ac782c2a6768e55a53d029e",
+      "size": 10108,
+      "entry": "0x40380cfa"
+    },
+    "esp32c3.json": {
+      "sha256": "1f439f8d2743a23a3baf1436e00dd973d5955013127c7e15405802fb3b4b05a7",
+      "size": 10100,
+      "entry": "0x40380bd2"
+    },
+    "esp32c5.json": {
+      "sha256": "5be07cf30993d063aacd47426e5198836bdccb420b3f6f6e5330f7d7160994b4",
+      "size": 11681,
+      "entry": "0x4080104e"
+    },
+    "esp32c6.json": {
+      "sha256": "12f5f0d9aef5bfaafb67f1ddac4fa0263e8a9023e0c8bff181d2167976ce2cf6",
+      "size": 10673,
+      "entry": "0x40800c8e"
+    },
+    "esp32c61.json": {
+      "sha256": "001d8fe4b4da5a6777e7eed61c955d37539db42784b8710ded3b87f012c64772",
+      "size": 11665,
+      "entry": "0x40801054"
+    },
+    "esp32h2.json": {
+      "sha256": "8b1af9dbf666d6f53ebc3a3ef554b7904f892b02537978b36e6724627970fbd4",
+      "size": 8336,
+      "entry": "0x40800bca"
+    },
+    "esp32h21.json": {
+      "sha256": "a6f3cac609491147751b3e9baf3500768a0f4b735c7fc78f619a239f340f2d25",
+      "size": 8784,
+      "entry": "0x40800c6a"
+    },
+    "esp32h4.json": {
+      "sha256": "322a28f6cf3ea340ca0e8eab92150b0c4838beac0ca25b7ed823f2b7f1196b69",
+      "size": 10212,
+      "entry": "0x40811088"
+    },
+    "esp32p4-rev1.json": {
+      "sha256": "dcd1b1f627a5a07f5baf249b6a56535d866c4205aabb61db2276ca374d2ed12f",
+      "size": 13280,
+      "entry": "0x4ff111b4"
+    },
+    "esp32p4.json": {
+      "sha256": "de71705c82ad0b752d4dae0098ae5f073b82720dc761d57a84a1420be5d88c4f",
+      "size": 13280,
+      "entry": "0x4ff511b4"
+    },
+    "esp32s2.json": {
+      "sha256": "b09b4c6ad8c68692979a45b4c2e25d65888273f89881a9d0aec5eaa3dcc2546e",
+      "size": 11204,
+      "entry": "0x40028d68"
+    },
+    "esp32s3.json": {
+      "sha256": "9a8ad53a62a9db1164342d48fba2810a75bf0d1069d5973d8d521082a5756129",
+      "size": 19739,
+      "entry": "0x4037923c"
+    },
+    "esp32s31.json": {
+      "sha256": "8d6ba305aef18e473bcdf5aecbbf654b5b75b2583c4ab7227bd12f9f9bc5e5b4",
+      "size": 10464,
+      "entry": "0x2f0020ca"
+    },
+    "esp8266.json": {
+      "sha256": "107d561df88f60efae8d4ebf404e8adc68aa4d289f1d8532608c4452740085d3",
+      "size": 16748,
+      "entry": "0x4010c504"
+    }
+  }
+}
