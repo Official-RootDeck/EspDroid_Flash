@@ -34,7 +34,7 @@ Use the repository's Releases section when a release build is published:
 
 [View releases](https://github.com/Official-RootDeck/Esp_Droid_Flash/releases)
 
-No release download is implied by this source repository link; availability depends on published releases.
+This app is also available on [ApkPure](https://apkpure.com/)
 
 ## Building from source
 
@@ -63,9 +63,7 @@ You can also [open GitHub Issues](https://github.com/Official-RootDeck/Esp_Droid
 **Project:** Official-RootDeck
 
 - Email: [rootdeckdev01@gmail.com](mailto:rootdeckdev01@gmail.com)
-- Instagram: [@virus.exe.isback.again_](https://www.instagram.com/virus.exe.isback.again_/)
-- GitHub: [Official-RootDeck](https://github.com/Official-RootDeck)
-
+- GitHub: [Official-RootDeck](https://github.com/Official-RootDeck/)
 ## License
 
 Esp_Droid_Flash is distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See the license included in the repository:
