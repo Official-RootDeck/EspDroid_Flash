@@ -72,6 +72,10 @@ Esp_Droid_Flash is distributed under the **GNU General Public License v3.0 (GPL-
 
 Third-party libraries, firmware stubs, and other bundled materials may have separate license terms. Preserve their notices and comply with their respective licenses.
 
+## Tags and keywords
+
+`ESP32` · `ESP32-S2` · `ESP32-S3` · `ESP32-C3` · `ESP32-C6` · `ESP32-P4` · `ESP8266` · `Espressif` · `Android` · `USB-OTG` · `Firmware-Flasher` · `Embedded-Systems` · `IoT` · `UART` · `USB-Serial` · `CP210x` · `CH340` · `CH341` · `FTDI` · `PL2303` · `Partition-Table` · `Firmware-Update`
+
 ## Hardware compatibility notice
 
 Compatibility depends on the Android device, USB Host implementation, adapter chipset, board revision, and firmware image. A software build or automated test does not establish physical hardware compatibility. Check the target and firmware source before flashing.
