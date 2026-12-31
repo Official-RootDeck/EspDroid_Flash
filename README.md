@@ -1,13 +1,18 @@
 # Esp_Droid_Flash
 
-Esp_Droid_Flash is an Android USB OTG firmware flasher for Espressif ESP32-family and ESP8266 development boards. It is designed to let users work with supported boards directly from an Android device.
+Esp_Droid_Flash is an Android USB OTG firmware flasher for supported Espressif development boards. It is designed to let users work with supported boards directly from an Android device.
 
-<p>
-  <a href="https://github.com/Official-RootDeck/EspDroid_Flash"><img alt="Source code" src="https://img.shields.io/badge/Source-GitHub-181717?logo=github"></a>
-  <a href="https://github.com/Official-RootDeck/Esp_Droid_Flash/issues"><img alt="Report an issue" src="https://img.shields.io/badge/Issues-Report%20a%20problem-blue"></a>
-  <a href="https://github.com/Official-RootDeck/Esp_Droid_Flash?tab=GPL-3.0-1-ov-file"><img alt="GPL 3.0 license" src="https://img.shields.io/badge/License-GPL--3.0-blue"></a>
-  <a href="https://www.instagram.com/virus.exe.isback.again_/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-Developer-E4405F?logo=instagram&logoColor=white"></a>
-  <a href="mailto:rootdeckdev01@gmail.com"><img alt="Email developer" src="https://img.shields.io/badge/Email-Developer-red?logo=gmail&logoColor=white"></a>
+<p align="center">
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash"><img alt="Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white"></a>
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash"><img alt="USB OTG" src="https://img.shields.io/badge/Connection-USB--OTG-2563EB"></a>
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash"><img alt="Firmware flasher" src="https://img.shields.io/badge/用途-Firmware%20Flasher-0F766E"></a>
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Official-RootDeck/EspDroid_Flash?display_name=tag&label=Release"></a>
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash/blob/main/LICENSE"><img alt="GPL 3.0 license" src="https://img.shields.io/badge/License-GPL--3.0-blue"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Official-RootDeck/EspDroid_Flash/issues"><img alt="Report an issue" src="https://img.shields.io/badge/Issues-Report%20a%20problem-orange"></a>
+  <a href="mailto:rootdeckdev01@gmail.com"><img alt="Email developer" src="https://img.shields.io/badge/Contact-Developer-red?logo=gmail&logoColor=white"></a>
 </p>
 
 ## Features
@@ -32,9 +37,9 @@ USB OTG is device-dependent. Some Android devices may not provide the required U
 
 Use the repository's Releases section when a release build is published:
 
-[View releases](https://github.com/Official-RootDeck/Esp_Droid_Flash/releases)
+[View releases](https://github.com/Official-RootDeck/EspDroid_Flash/releases)
 
-This app is also available on [ApkPure](https://apkpure.com/)
+This app is also available on [ApkPure](https://apkpure.com/).
 
 ## Building from source
 
@@ -55,7 +60,7 @@ Use the in-app **Report Error** option to choose between:
 - **GitHub Issues** — open an issue in the project repository.
 - **Direct to Developer** — complete the in-app report form, optionally attach screenshots, and open an email draft addressed to `rootdeckdev01@gmail.com`. The user must review and send the email.
 
-You can also [open GitHub Issues](https://github.com/Official-RootDeck/Esp_Droid_Flash/issues) directly.
+You can also [open GitHub Issues](https://github.com/Official-RootDeck/EspDroid_Flash/issues) directly.
 
 ## Developer and contact
 
@@ -64,17 +69,14 @@ You can also [open GitHub Issues](https://github.com/Official-RootDeck/Esp_Droid
 
 - Email: [rootdeckdev01@gmail.com](mailto:rootdeckdev01@gmail.com)
 - GitHub: [Official-RootDeck](https://github.com/Official-RootDeck/)
+
 ## License
 
 Esp_Droid_Flash is distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See the license included in the repository:
 
-[View GPL-3.0 license](https://github.com/Official-RootDeck/Esp_Droid_Flash?tab=GPL-3.0-1-ov-file)
+[View GPL-3.0 license](https://github.com/Official-RootDeck/EspDroid_Flash/blob/main/LICENSE)
 
 Third-party libraries, firmware stubs, and other bundled materials may have separate license terms. Preserve their notices and comply with their respective licenses.
-
-## Tags and keywords
-
-`ESP32` · `ESP32-S2` · `ESP32-S3` · `ESP32-C3` · `ESP32-C6` · `ESP32-P4` · `ESP8266` · `Espressif` · `Android` · `USB-OTG` · `Firmware-Flasher` · `Embedded-Systems` · `IoT` · `UART` · `USB-Serial` · `CP210x` · `CH340` · `CH341` · `FTDI` · `PL2303` · `Partition-Table` · `Firmware-Update`
 
 ## Hardware compatibility notice
 
