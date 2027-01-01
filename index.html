@@ -1,959 +1,399 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07111B" />
-  <title>Esp_Droid_Flash — Privacy Policy & Terms of Use</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="EspDroid Flash privacy policy, data practices, USB permissions and terms of use.">
+  <meta name="color-scheme" content="light">
+  <title>Privacy &amp; Terms — EspDroid Flash</title>
   <style>
     :root {
-      --bg-primary: #07111B;
-      --bg-surface: #0D1C2B;
-      --bg-elevated: #13263A;
-      --border: #1F3A54;
-      --accent: #36C5D8;
-      --accent-dim: rgba(54, 197, 216, 0.14);
-      --text-primary: #E8F1F8;
-      --text-secondary: #9BB2C7;
-      --text-muted: #6C869E;
-      --success: #2ED47A;
-      --warning: #F5B041;
+      color-scheme: light;
+      --page: #f6f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef2ef;
+      --ink: #17231f;
+      --muted: #5d6a64;
+      --line: #dce4df;
+      --accent: #236b55;
+      --accent-dark: #174b3c;
+      --notice: #f4f1e8;
+      --notice-line: #d8cfb8;
+      --radius: 16px;
+      --content: 1120px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Inter, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      padding: 20px 16px 48px;
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #7aa995; outline-offset: 3px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246,247,245,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
     }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
+    .topbar-inner {
+      max-width: var(--content); margin: 0 auto; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(54, 197, 216, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--accent); border-radius: 9px;
+      color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: -.04em;
     }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 650; }
+    .top-links a { text-decoration: none; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 9px 15px; border: 1px solid var(--accent);
+      border-radius: 8px; background: var(--accent); color: #fff;
+      font: inherit; font-size: 13px; font-weight: 700; text-decoration: none;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
     }
-
-    .subtitle {
-      font-size: 14px;
-      color: var(--text-secondary);
+    .button:hover { color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+    .button.secondary { color: var(--accent-dark); background: transparent; border-color: var(--line); }
+    .button.secondary:hover { color: var(--accent-dark); background: var(--surface-soft); border-color: #bdcbc2; }
+    .wrap { max-width: var(--content); margin: 0 auto; padding: 0 28px; }
+    .hero { padding: 66px 0 38px; }
+    .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.08; letter-spacing: -.055em; font-weight: 760; }
+    .lead { max-width: 720px; margin: 20px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 22px; margin-top: 23px; color: var(--muted); font-size: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .summary {
+      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px;
+      margin: 8px 0 42px;
     }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+    .summary-item { padding: 17px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .summary-item strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .summary-item span { display: block; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .layout { display: grid; grid-template-columns: 235px minmax(0,1fr); align-items: start; gap: 28px; padding-bottom: 72px; }
+    .toc {
+      position: sticky; top: 82px; padding: 18px 15px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
     }
-
-    h2 {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .toc h2 { margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { margin: 0; padding: 0; list-style: none; }
+    .toc li { margin: 0; }
+    .toc a { display: block; padding: 6px 7px; border-radius: 6px; color: var(--muted); font-size: 12px; line-height: 1.45; text-decoration: none; }
+    .toc a:hover { color: var(--accent-dark); background: var(--surface-soft); }
+    main { min-width: 0; }
+    .section {
+      margin: 0 0 15px; padding: 27px 29px;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      scroll-margin-top: 86px;
     }
-
-    h3 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 14px 0 6px;
+    .section-kicker { margin: 0 0 4px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0 0 13px; font-size: 23px; line-height: 1.3; letter-spacing: -.025em; }
+    h3 { margin: 23px 0 7px; font-size: 15px; line-height: 1.4; letter-spacing: -.01em; }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 8px 0 14px; padding-left: 21px; color: var(--muted); font-size: 14px; }
+    li { padding-left: 3px; margin: 0 0 6px; }
+    strong { color: var(--ink); }
+    code { padding: 2px 5px; border-radius: 5px; background: var(--surface-soft); color: var(--accent-dark); font-size: .9em; overflow-wrap: anywhere; }
+    .callout { margin: 17px 0; padding: 15px 17px; border: 1px solid var(--notice-line); border-radius: 10px; background: var(--notice); }
+    .callout p { color: #5d584b; }
+    .callout strong { color: #39372f; }
+    .data-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
+    .data-item { padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfb; }
+    .data-item strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .data-item span { display: block; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12px; }
+    th, td { padding: 10px 11px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); color: var(--ink); font-weight: 700; }
+    td { color: var(--muted); }
+    .contact-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .contact-panel p { margin: 4px 0 0; }
+    footer { padding: 25px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; gap: 14px; }
+      .toc { position: static; }
+      .toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 8px; }
     }
-
-    p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 11px 17px; }
+      .top-links > a:not(.button) { display: none; }
+      .wrap { padding: 0 17px; }
+      .hero { padding: 45px 0 28px; }
+      .lead { font-size: 15px; }
+      .summary { grid-template-columns: 1fr; margin-bottom: 27px; }
+      .section { padding: 21px 18px; }
+      .data-grid { grid-template-columns: 1fr; }
+      h2 { font-size: 20px; }
     }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      padding-left: 18px;
-      margin: 8px 0 10px;
-    }
-
-    li {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo,
-        Consolas, monospace;
-      font-size: 12.5px;
-      color: var(--accent);
-      background: var(--bg-elevated);
-      padding: 2px 6px;
-      border-radius: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .summary-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .summary-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .summary-item strong {
-      display: block;
-      font-size: 13px;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .summary-item span {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    .warning-box {
-      background: rgba(245, 176, 65, 0.08);
-      border: 1px solid rgba(245, 176, 65, 0.35);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 10px 0 12px;
-      font-size: 13.5px;
-      color: #F8D399;
-    }
-
-    .info-box {
-      background: var(--accent-dim);
-      border: 1px solid rgba(54, 197, 216, 0.35);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 10px 0 12px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .consent-card {
-      background: linear-gradient(
-        180deg,
-        var(--bg-surface) 0%,
-        #0A1826 100%
-      );
-      border: 1px solid rgba(54, 197, 216, 0.45);
-      border-radius: 14px;
-      padding: 20px 18px;
-      margin-top: 22px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease,
-        background 0.15s ease;
-      user-select: none;
-    }
-
-    .check-row:hover {
-      border-color: var(--accent);
-    }
-
-    .check-row.checked {
-      border-color: var(--success);
-      background: rgba(46, 212, 122, 0.08);
-    }
-
-    .check-row input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      margin-top: 2px;
-      border-radius: 6px;
-      border: 2px solid var(--text-muted);
-      background: var(--bg-primary);
-      display: grid;
-      place-content: center;
-      cursor: pointer;
-    }
-
-    .check-row input[type="checkbox"]:checked {
-      background: var(--success);
-      border-color: var(--success);
-    }
-
-    .check-row input[type="checkbox"]:checked::before {
-      content: "";
-      width: 10px;
-      height: 6px;
-      border-left: 2.5px solid #04130B;
-      border-bottom: 2.5px solid #04130B;
-      transform: rotate(-45deg) translate(1px, -1px);
-    }
-
-    .check-label {
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-
-    .status-banner {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-
-    .status-banner.ready {
-      background: rgba(46, 212, 122, 0.10);
-      border-color: rgba(46, 212, 122, 0.45);
-      color: #9FF3C4;
-    }
-
-    .success-icon {
-      display: none;
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: rgba(46, 212, 122, 0.15);
-      border: 1px solid rgba(46, 212, 122, 0.5);
-      color: var(--success);
-      font-size: 24px;
-      font-weight: bold;
-      line-height: 40px;
-    }
-
-    .status-banner.ready .success-icon {
-      display: block;
-    }
-
-    .success-title {
-      display: block;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .success-description {
-      display: block;
-      font-size: 13px;
-      color: #9FF3C4;
-    }
-
-    .close-hint {
-      display: none;
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .status-banner.ready .close-hint {
-      display: block;
-    }
-
-    footer {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
-
 <body>
-  <div class="container">
-
-    <header>
-      <div class="badge">
-        Esp_Droid_Flash • Legal &amp; Data Transparency
-      </div>
-
-      <h1>Privacy Policy &amp; Terms of Use</h1>
-
-      <p class="subtitle">
-        Effective Date: December 2026 • Developer:
-        MD. Nirob (Official-RootDeck)
-      </p>
-    </header>
-
-    <!-- SECTION 1: DATA COLLECTION -->
-    <section class="card">
-      <h2>1. Data Transparency: What This App Collects</h2>
-
-      <div class="warning-box">
-        <strong>Important Data Collection Notice:</strong>
-        Esp_Droid_Flash collects and transmits limited device
-        diagnostic information to a developer-managed Supabase
-        backend when its diagnostic submission feature operates.
-        Please read this section before accepting the policy.
-      </div>
-
-      <p>
-        Esp_Droid_Flash is an open-source Android hardware utility.
-        The application does not require users to provide a name
-        or email address for its diagnostic feature. However, it
-        uses Supabase anonymous authentication to associate
-        diagnostic submissions with an anonymous user identifier.
-      </p>
-
-      <h3>1.1 Diagnostic Information Collected</h3>
-
-      <p>
-        The application collects the following device information
-        for diagnostic and compatibility purposes:
-      </p>
-
-      <div class="summary-grid">
-        <div class="summary-item">
-          <strong>Android Version</strong>
-          <span>Android version and API level.</span>
-        </div>
-
-        <div class="summary-item">
-          <strong>RAM and ROM</strong>
-          <span>Device RAM and ROM capacity information.</span>
-        </div>
-
-        <div class="summary-item">
-          <strong>Storage Capacity</strong>
-          <span>Device storage capacity information.</span>
-        </div>
-
-        <div class="summary-item">
-          <strong>OTG Availability</strong>
-          <span>Whether USB OTG functionality is available (yes/no).</span>
-        </div>
-
-        <div class="summary-item">
-          <strong>Root Availability</strong>
-          <span>Whether root access is available (yes/no).</span>
-        </div>
-
-        <div class="summary-item">
-          <strong>Anonymous Identifier</strong>
-          <span>
-            A Supabase-generated anonymous user ID used to associate
-            diagnostic submissions and enforce submission limits.
-          </span>
-        </div>
-      </div>
-
-      <h3>1.2 Why We Collect This Information</h3>
-
-      <p>Diagnostic information helps the developer:</p>
-
-      <ul>
-        <li>Understand device and Android version compatibility.</li>
-        <li>Identify hardware-related compatibility problems.</li>
-        <li>Evaluate OTG and root availability across devices.</li>
-        <li>Improve application stability and reliability.</li>
-        <li>Investigate technical issues.</li>
-      </ul>
-
-      <h3>1.3 How Information Is Transmitted</h3>
-
-      <p>
-        Diagnostic submissions are transmitted over HTTPS to a
-        developer-managed Supabase Edge Function.
-      </p>
-
-      <p>
-        The server validates submitted information and stores
-        accepted diagnostic records in the developer's protected
-        Supabase database.
-      </p>
-
-      <p>
-        The Android application uses a public Supabase Publishable
-        Key and a dynamically obtained anonymous authentication
-        session. Privileged server credentials are not intended
-        to be included in the application.
-      </p>
-
-      <h3>1.4 Anonymous Authentication</h3>
-
-      <p>
-        The application uses Supabase anonymous authentication.
-        This creates an anonymous account identifier without
-        requiring the user to provide a name or email address.
-      </p>
-
-      <p>
-        The anonymous identifier allows the backend to associate
-        diagnostic records with the same anonymous account.
-        It is not a verified real-world identity.
-      </p>
-
-      <div class="info-box">
-        Anonymous authentication does not mean that all network
-        activity is anonymous. Internet service providers and
-        infrastructure providers may process technical connection
-        information such as IP addresses.
-      </div>
-
-      <h3>1.5 Diagnostic Submission Frequency</h3>
-
-      <p>
-        The backend enforces a maximum of one accepted diagnostic
-        record per anonymous user per UTC calendar day.
-        Additional submissions within the same period may be rejected.
-      </p>
-
-      <h3>1.6 Information Not Intentionally Included in the Diagnostic Payload</h3>
-
-      <p>
-        The diagnostic payload described in this policy does not
-        request or intentionally transmit:
-      </p>
-
-      <ul>
-        <li>Your name or email address.</li>
-        <li>Your phone number or contacts.</li>
-        <li>Your messages or call history.</li>
-        <li>Your GPS location or precise location coordinates.</li>
-        <li>USB device serial numbers.</li>
-        <li>Your selected firmware binaries.</li>
-        <li>Your personal documents or photographs.</li>
-        <li>Your passwords or private authentication credentials.</li>
-      </ul>
-
-      <p>
-        This statement describes the diagnostic payload, not every
-        item of technical metadata that may be processed by network
-        infrastructure or third-party service providers.
-      </p>
-
-      <h3>1.7 Data Storage and Security</h3>
-
-      <p>
-        Accepted diagnostic records are stored in the developer's
-        Supabase project. Supabase provides the authentication,
-        server-side processing, and database infrastructure.
-      </p>
-
-      <p>
-        The backend uses server-side validation, authentication,
-        database permissions, and access controls to protect
-        diagnostic records.
-      </p>
-
-      <p>
-        The developer does not intentionally sell diagnostic
-        information or use it for targeted advertising.
-      </p>
-
-      <p>
-        No absolute guarantee of security can be made for data
-        transmitted or stored over the internet.
-      </p>
-
-      <h3>1.8 Data Retention and Deletion</h3>
-
-      <p>
-        Diagnostic information may be retained in the developer's
-        Supabase database for application maintenance, compatibility
-        research, and technical troubleshooting.
-      </p>
-
-      <p>
-        Records are subject to the developer's configured retention
-        and deletion procedures. No fixed deletion period is
-        promised unless separately published by the developer.
-      </p>
-
-      <p>
-        Clearing application storage or uninstalling the application
-        does not automatically guarantee deletion of diagnostic
-        records already submitted to the server.
-      </p>
-
-      <h3>1.9 Local Device Data</h3>
-
-      <ul>
-        <li>
-          <strong>Device Information:</strong>
-          Device information may also be processed locally for
-          diagnostic purposes.
-        </li>
-
-        <li>
-          <strong>Firmware Cache:</strong>
-          Selected firmware files may be temporarily staged in
-          private application cache for flashing operations.
-        </li>
-
-        <li>
-          <strong>App Preferences:</strong>
-          Settings, consent status, baud rate, and flash preferences
-          may be stored locally using Android DataStore.
-        </li>
-
-        <li>
-          <strong>Diagnostic Logs:</strong>
-          Flashing logs remain on the device unless you explicitly
-          export or share them.
-        </li>
-        <li>
-          <strong>Privacy Consent Receipt:</strong>
-          If you accept the in-app policy and separately authorize
-          a persistent receipt, the app creates
-          <code>Downloads/EspDroidFlash/PrivacyConsent.json</code>.
-          It records the policy URL and version, accepted consent
-          categories, app identity, and the acceptance date and time
-          in UTC and local time (including the local time-zone
-          identifier). The receipt is saved in the device's shared
-          Downloads folder, not uploaded to Supabase, and is not part
-          of the diagnostic payload. It is intended to remain after
-          uninstall. Android storage ownership rules may prevent a
-          newly installed copy from automatically accessing a receipt
-          created by a previous installation; if that happens, the app
-          provides a document picker so you can select the saved JSON.
-          Android 9 and earlier may require storage permission to
-          access the shared Downloads folder.
-        </li>
-      </ul>
-
-      <h3>1.10 GitHub Network Requests</h3>
-
-      <p>The application connects over HTTPS to:</p>
-
-      <ul>
-        <li><code>github.com</code></li>
-        <li><code>raw.githubusercontent.com</code></li>
-        <li><code>official-rootdeck.github.io</code> — hosts the
-          Privacy Policy and Terms page displayed in the app.</li>
-      </ul>
-
-      <p>
-        These connections retrieve public board definitions and
-        partition tables from:
-      </p>
-
-      <p>
-        <code>Official-RootDeck/Esp_DroidFlash_Boards</code>
-      </p>
-
-      <p>
-        GitHub processes these requests according to its own
-        privacy policy.
-      </p>
-
-      <h3>1.11 Third-Party Service Providers</h3>
-
-      <ul>
-        <li>
-          <strong>Supabase:</strong>
-          Anonymous authentication, diagnostic submission
-          processing, and database storage.
-        </li>
-
-        <li>
-          <strong>GitHub:</strong>
-          Hosting and delivery of public board definitions
-          and partition information.
-        </li>
-        <li>
-          <strong>GitHub Pages:</strong>
-          Hosting and delivery of the online Privacy Policy and
-          Terms page. Requests to this service may expose ordinary
-          connection metadata, such as IP address and request time,
-          to the hosting provider.
-        </li>
-      </ul>
-
-      <p>
-        These providers may process technical information
-        according to their respective privacy policies and terms.
-      </p>
-
-      <h3>1.12 Advertising and Data Selling</h3>
-
-      <p>
-        The application does not intentionally include advertising
-        SDKs or sell diagnostic records to advertising companies.
-      </p>
-    </section>
-
-    <!-- SECTION 2: PERMISSIONS -->
-    <section class="card">
-      <h2>2. Device Permissions &amp; USB Host Access</h2>
-
-      <ul>
-        <li>
-          <strong>Android USB Host (OTG):</strong>
-          Used to detect, communicate with, and flash connected
-          Espressif microcontrollers (ESP32 / ESP8266 family)
-          and compatible USB-UART bridges, including CP210x,
-          CH340/CH341/CH9102, FTDI, PL2303, and Native USB.
-        </li>
-
-        <li>
-          <strong>Storage Access Framework:</strong>
-          Requests access to specific firmware or CSV files
-          that you explicitly select through the Android
-          document picker.
-        </li>
-
-        <li>
-          <strong>Internet Access:</strong>
-          Used for diagnostic submissions to Supabase and
-          retrieval of public board definitions and partition
-          tables from GitHub.
-        </li>
-      </ul>
-    </section>
-
-    <!-- SECTION 3: TERMS -->
-    <section class="card">
-      <h2>3. Terms &amp; Conditions of Use</h2>
-
-      <p>
-        By using Esp_Droid_Flash, you acknowledge the following
-        hardware and software terms:
-      </p>
-
-      <ul>
-        <li>
-          <strong>Hardware &amp; Firmware Responsibility:</strong>
-          Flashing bootloader, partition table, or application
-          binaries writes directly to non-volatile flash memory.
-          Incorrect firmware, incompatible memory offsets, or
-          interruptions during operations may make a microcontroller
-          temporarily or permanently unusable until recovered.
-        </li>
-
-        <li>
-          <strong>eFuse and Security Irreversibility:</strong>
-          Some chip security and eFuse operations may be
-          irreversible. Verify the target chip and firmware
-          configuration before proceeding.
-        </li>
-
-        <li>
-          <strong>Authorized Hardware:</strong>
-          You agree to modify only hardware that you own or
-          have explicit authorization to modify.
-        </li>
-
-        <li>
-          <strong>Disclaimer of Warranty:</strong>
-          The software is provided "AS IS", without warranties
-          of any kind, to the extent permitted by applicable law.
-        </li>
-
-        <li>
-          <strong>Limitation of Liability:</strong>
-          To the extent permitted by applicable law, the developer
-          is not responsible for damage, data loss, or hardware
-          malfunction arising from improper use, incompatible
-          firmware, or interrupted flashing operations.
-          Nothing in these terms excludes liability that cannot
-          legally be excluded.
-        </li>
-      </ul>
-
-      <div class="warning-box">
-        <strong>Safety Notice:</strong>
-        Always use a reliable USB-OTG cable and maintain stable
-        power during erase and write operations. Do not disconnect
-        your board while flashing is in progress.
-      </div>
-    </section>
-
-    <!-- SECTION 4: POLICY UPDATES -->
-    <section class="card">
-      <h2>4. Privacy Policy Updates</h2>
-
-      <p>
-        This Privacy Policy may be updated when application
-        functionality, data collection practices, or applicable
-        requirements change.
-      </p>
-
-      <p>
-        The updated policy will be published through the
-        application's official distribution or project channels.
-      </p>
-
-      <p>
-        Users should review this policy periodically.
-        The effective date at the top indicates the latest
-        published version.
-      </p>
-    </section>
-
-    <!-- SECTION 5: CONSENT -->
-    <section class="consent-card" id="consentSection">
-      <h2>5. Review &amp; Confirm Your Consent</h2>
-
-      <p>
-        Please review the disclosures above and confirm each
-        statement before completing the consent process.
-      </p>
-
-      <label class="check-row" for="chkRead">
-        <input type="checkbox" id="chkRead" />
-        <span class="check-label">
-          I have read and understood the complete Privacy Policy
-          and Terms &amp; Conditions.
-        </span>
-      </label>
-
-      <label class="check-row" for="chkData">
-        <input type="checkbox" id="chkData" />
-        <span class="check-label">
-          I understand that Esp_Droid_Flash collects and transmits
-          limited device diagnostic information, including Android
-          version, RAM/ROM capacity, storage capacity, OTG availability,
-          and root availability, to the developer-managed Supabase
-          backend. I also understand that anonymous authentication
-          is used to associate submissions with an anonymous user ID.
-        </span>
-      </label>
-
-      <label class="check-row" for="chkTerms">
-        <input type="checkbox" id="chkTerms" />
-        <span class="check-label">
-          I understand and agree to the Terms &amp; Conditions,
-          including the risks associated with firmware flashing
-          operations on hardware I own or am authorized to modify.
-        </span>
-      </label>
-
-      <div class="status-banner" id="statusBanner">
-        <span id="statusText">
-          0 of 3 confirmations completed.
-        </span>
-      </div>
-    </section>
-
-    <footer>
-      Esp_Droid_Flash • Built by MD. Nirob • Official-RootDeck
-      <br />
-      Open-Source Hardware Utility
-    </footer>
-
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="EspDroid Flash home">
+        <span class="brand-mark" aria-hidden="true">EDF</span>
+        <span>EspDroid Flash</span>
+      </a>
+      <nav class="top-links" aria-label="Main navigation">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a class="button" href="https://github.com/Official-RootDeck/EspDroid_Flash">View source</a>
+      </nav>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      "use strict";
+  <header class="wrap hero" id="top">
+    <p class="eyebrow">Official-RootDeck · Transparency and responsible use</p>
+    <h1>Privacy, clearly explained.</h1>
+    <p class="lead">This page explains what EspDroid Flash does with information on your Android device, which network services it contacts, how consent and diagnostics work, and the responsibilities that come with writing firmware to external hardware.</p>
+    <div class="hero-meta">
+      <span>Policy published: 1 January 2027</span>
+      <span>Developer: MD.Nirob · Official-RootDeck</span>
+      <span>Application: EspDroid Flash</span>
+    </div>
+    <div class="hero-actions">
+      <a class="button" href="#privacy">Read the privacy policy</a>
+      <a class="button secondary" href="#terms">Review terms of use</a>
+    </div>
+  </header>
 
-      const checkboxes = [
-        document.getElementById("chkRead"),
-        document.getElementById("chkData"),
-        document.getElementById("chkTerms")
-      ];
+  <div class="wrap">
+    <div class="summary" aria-label="Privacy at a glance">
+      <div class="summary-item"><strong>Diagnostics require consent</strong><span>Limited device-capability metrics are sent only after the in-app consent check succeeds.</span></div>
+      <div class="summary-item"><strong>Firmware stays on your device</strong><span>Selected firmware is staged locally for flashing; it is not part of the diagnostics payload.</span></div>
+      <div class="summary-item"><strong>No account form</strong><span>Diagnostics use a Supabase anonymous session; the app does not ask for your name or email for this feature.</span></div>
+    </div>
 
-      const statusBanner =
-        document.getElementById("statusBanner");
+    <div class="layout">
+      <aside class="toc" aria-label="Page contents">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#privacy">1. Privacy overview</a></li>
+          <li><a href="#diagnostics">2. Optional diagnostics</a></li>
+          <li><a href="#network">3. Network services</a></li>
+          <li><a href="#local-data">4. Local data and files</a></li>
+          <li><a href="#permissions">5. Permissions</a></li>
+          <li><a href="#sharing">6. Sharing and disclosure</a></li>
+          <li><a href="#retention">7. Retention and deletion</a></li>
+          <li><a href="#security">8. Security</a></li>
+          <li><a href="#rights">9. Your choices</a></li>
+          <li><a href="#terms">10. Terms of use</a></li>
+          <li><a href="#updates">11. Policy changes</a></li>
+          <li><a href="#contact">12. Contact</a></li>
+        </ol>
+      </aside>
 
-      const statusText =
-        document.getElementById("statusText");
+      <main>
+        <section class="section" id="privacy">
+          <p class="section-kicker">01 · Privacy policy</p>
+          <h2>Privacy overview</h2>
+          <p>EspDroid Flash is an Android utility for communicating with supported Espressif development boards over USB Host / USB OTG and writing firmware to those boards. The app also uses online resources for public board definitions, partition-table data and this policy page.</p>
+          <p>The app is designed to perform the flashing workflow locally on your Android device. It does not need your contacts, messages, call history, microphone, camera or GPS location to perform USB flashing. The Android manifest currently declares internet, foreground-service, wake-lock, notification and legacy storage permissions; USB access is mediated by Android's USB Host APIs and the system permission prompt.</p>
+          <div class="callout"><p><strong>Important:</strong> optional diagnostics are a separate network activity from flashing. They are gated by the app's recorded consent. The diagnostic payload is limited to the fields listed below; network providers may still process ordinary connection metadata when a request is made.</p></div>
+          <p>This policy describes the current repository implementation reviewed on 1 January 2027. Device manufacturers, Android versions, network operators and third-party providers may process additional information under their own policies.</p>
+        </section>
 
-      const CONSENT_COOKIE =
-        "espdroidflash_privacy_consent_v1";
+        <section class="section" id="diagnostics">
+          <p class="section-kicker">02 · Optional diagnostics</p>
+          <h2>What diagnostics contain</h2>
+          <p>When the app's diagnostics routine is invoked, it first checks whether valid consent for the active policy version is stored. If consent is absent, invalid or for an older policy version, the submission is blocked. When consent is valid, the app collects a small compatibility payload.</p>
+          <div class="data-grid">
+            <div class="data-item"><strong>Android version</strong><span>Android release label and API level.</span></div>
+            <div class="data-item"><strong>Memory capacity</strong><span>Total device RAM, represented as a rounded capacity label.</span></div>
+            <div class="data-item"><strong>Storage capacity</strong><span>Total internal data-storage capacity, represented as a rounded capacity label.</span></div>
+            <div class="data-item"><strong>USB OTG capability</strong><span>A yes/no indication of whether Android reports USB Host support.</span></div>
+            <div class="data-item"><strong>Root indicator</strong><span>A yes/no result from non-destructive checks of build tags and known root-indicator paths. The app does not execute the su command for this check.</span></div>
+            <div class="data-item"><strong>Anonymous account identifier</strong><span>Supabase anonymous authentication provides an identifier used to associate a submission with an anonymous session. It is not included as one of the five device-metric fields in the compact diagnostic JSON payload.</span></div>
+          </div>
+          <h3>Why these fields are used</h3>
+          <p>The purpose is to understand broad Android and hardware capability patterns, investigate compatibility reports and prioritize stability improvements. The app does not need a user's real-world identity to submit this diagnostic payload.</p>
+          <h3>What the diagnostic payload does not request</h3>
+          <ul>
+            <li>Your name, email address or phone number.</li>
+            <li>Contacts, messages, call history or calendar entries.</li>
+            <li>GPS coordinates or precise location.</li>
+            <li>USB device serial numbers or connected-board contents.</li>
+            <li>Firmware binaries, partition CSV files or personal documents.</li>
+            <li>Photos, screenshots, passwords or private keys.</li>
+          </ul>
+          <p>This list describes the app-generated diagnostic payload. It is not a promise that an internet service provider, hosting provider or network intermediary cannot observe ordinary connection metadata such as an IP address, request time or service endpoint.</p>
+          <h3>Anonymous authentication and transmission</h3>
+          <p>The app creates or refreshes a Supabase anonymous authentication session when it needs to submit diagnostics. Session tokens and the anonymous user identifier are stored in app-private Android DataStore so the session can be reused. The metrics are sent over HTTPS to the configured Supabase Edge Function using the anonymous session's access token and the project's public client key. The public key is not an administrator credential.</p>
+          <p>The app limits successful submissions locally to one per UTC day for the active policy version and respects a daily rate-limit response from the service. A network failure, timeout or authentication error may prevent a submission. The app does not intentionally retry a timed-out diagnostic request.</p>
+          <h3>Consent record</h3>
+          <p>When you accept the in-app policy, the app stores the accepted policy version and UTC timestamp in app-private DataStore. It also writes a JSON consent receipt to <code>Downloads/EspDroidFlash/PrivacyConsent.json</code>. The receipt records the app/package identity, policy URL and version, accepted consent categories, acceptance time in UTC and local time, and time-zone identifier. The receipt is stored locally and is not included in the diagnostic payload or uploaded by the consent flow.</p>
+          <p>The receipt is designed to remain in shared Downloads after uninstall. Android storage rules may prevent a reinstalled app from automatically reading a receipt created by an earlier installation; the app provides a document picker to restore a receipt selected by the user. Android 9 and earlier may request legacy storage permission for this operation.</p>
+        </section>
 
-      // Requested lifetime: 1,000,000 days.
-      // Modern browsers may cap persistent cookies to approximately
-      // 400 days. The browser controls the actual maximum lifetime.
-      const COOKIE_MAX_AGE =
-        1000000 * 24 * 60 * 60;
+        <section class="section" id="network">
+          <p class="section-kicker">03 · Online services</p>
+          <h2>Network connections and service providers</h2>
+          <p>The app uses HTTPS for online resources. The current source configuration identifies these services and purposes:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Service</th><th>Purpose</th><th>Information involved</th></tr></thead>
+              <tbody>
+                <tr><td><strong>GitHub / raw.githubusercontent.com</strong></td><td>Retrieve public board catalogue definitions and board-specific partition-table CSV files.</td><td>Requested resource URL and ordinary request/connection metadata. The app may cache downloaded catalogue and CSV data locally.</td></tr>
+                <tr><td><strong>Supabase</strong></td><td>Anonymous authentication and consent-gated diagnostic submission.</td><td>Anonymous session tokens for authentication and the five-field diagnostic payload described above.</td></tr>
+                <tr><td><strong>GitHub Pages</strong></td><td>Serve the online policy page when opened by the app or browser.</td><td>Ordinary web request and connection metadata handled by the hosting provider.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>GitHub and Supabase operate their own infrastructure and publish separate privacy terms. Their processing of network metadata and service data is governed by their respective terms and privacy policies. The developer does not control their infrastructure or independent processing.</p>
+          <p>Public board and partition data may be cached in the app's private storage. The board catalogue implementation uses a freshness period and conditional HTTP requests where available; a previously cached or bundled catalogue may be used when a network request fails. Partition CSV files may also be cached after validation.</p>
+          <p>Opening external links, GitHub Issues or an email draft may transfer control to your browser or email application. Those apps and providers process information under their own policies.</p>
+        </section>
 
-      let consentCompleted = false;
+        <section class="section" id="local-data">
+          <p class="section-kicker">04 · On-device processing</p>
+          <h2>Information stored locally</h2>
+          <p>Some information is needed to make the application work and is stored on the device rather than sent to the diagnostics service.</p>
+          <ul>
+            <li><strong>Preferences:</strong> app settings, consent state, policy version, consent timestamp, baud-rate and flash preferences may be stored in app-private DataStore.</li>
+            <li><strong>Authentication session:</strong> Supabase anonymous access and refresh tokens and the anonymous account identifier are stored in app-private DataStore for diagnostics authentication.</li>
+            <li><strong>Firmware staging:</strong> firmware selected through Android's document picker may be copied or processed in the app's private cache while preparing a flash operation. The selected firmware is not part of the diagnostic payload.</li>
+            <li><strong>Board data:</strong> public board catalogue and partition CSV data may be stored in private cache for reuse and offline fallback.</li>
+            <li><strong>Logs:</strong> flashing and diagnostic logs may be generated or retained locally for troubleshooting. Sharing or exporting a log is initiated by the user through the app's available actions.</li>
+            <li><strong>Consent receipt:</strong> the JSON receipt is stored in the shared Downloads folder at the path described above.</li>
+          </ul>
+          <p>App-private files are normally removed by Android when the app is uninstalled. The shared Downloads consent receipt is separate and is intended to persist. Files that you export or share outside the app are controlled by the destination you choose.</p>
+        </section>
 
-      function saveConsentCookie() {
-        const acceptedAt = new Date().toISOString();
+        <section class="section" id="permissions">
+          <p class="section-kicker">05 · Android access</p>
+          <h2>Permissions and why they are used</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Access</th><th>Purpose</th><th>When it is relevant</th></tr></thead>
+              <tbody>
+                <tr><td><strong>USB Host / OTG</strong></td><td>Detect, open and communicate with a connected supported development board or USB-to-UART adapter.</td><td>When you connect a board and approve Android's USB permission prompt.</td></tr>
+                <tr><td><strong>Internet</strong></td><td>Retrieve public board/partition resources, load the policy page and submit diagnostics after consent.</td><td>When an online resource or diagnostics operation is used.</td></tr>
+                <tr><td><strong>Foreground service</strong></td><td>Keep an active flashing session represented by an ongoing notification while the app is not in the foreground.</td><td>During supported long-running device operations.</td></tr>
+                <tr><td><strong>Wake lock</strong></td><td>Help keep the CPU available while a flash session is active.</td><td>During an active flash operation; it is released by the service lifecycle.</td></tr>
+                <tr><td><strong>Notifications</strong></td><td>Show ongoing flash progress and session controls.</td><td>Subject to Android notification permission and notification settings.</td></tr>
+                <tr><td><strong>Legacy write-storage permission</strong></td><td>Support shared Downloads consent-receipt access on older Android versions.</td><td>Android 9 and earlier only; modern versions use MediaStore or the document picker.</td></tr>
+                <tr><td><strong>Document picker access</strong></td><td>Read firmware, CSV or a consent receipt that you explicitly select.</td><td>Only for the file you choose through Android's system picker.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The current manifest does not declare camera, microphone, contacts, phone, SMS or location permissions. USB access is limited by Android's USB Host permission model and the connected device selected by the user.</p>
+        </section>
 
-        const cookieValue = encodeURIComponent(
-          JSON.stringify({
-            status: "accepted",
-            policy: "privacy-policy-2026-12",
-            accepted_at: acceptedAt
-          })
-        );
+        <section class="section" id="sharing">
+          <p class="section-kicker">06 · Disclosure</p>
+          <h2>How information may be shared</h2>
+          <p>The app's diagnostic metrics are transmitted to the configured Supabase service only after valid consent. Public catalogue and partition requests go to GitHub-hosted resources. These providers receive the information technically necessary to handle those requests, including normal network metadata.</p>
+          <p>The developer does not intentionally sell diagnostic information. The app's diagnostic payload is not designed for advertising or cross-app tracking. The app may open a user-composed email draft or a GitHub issue page for support; the user chooses whether to send or publish information in those external services.</p>
+          <p>Information may also be disclosed where required by applicable law or a valid legal process. This policy does not claim that third-party service providers are unable to process or disclose data under their own legal obligations.</p>
+        </section>
 
-        let cookie =
-          CONSENT_COOKIE + "=" + cookieValue +
-          "; Max-Age=" + COOKIE_MAX_AGE +
-          "; Path=/" +
-          "; SameSite=Lax";
+        <section class="section" id="retention">
+          <p class="section-kicker">07 · Retention</p>
+          <h2>Retention and deletion</h2>
+          <h3>On your device</h3>
+          <p>App-private settings, cached resources, authentication tokens and temporary firmware files remain on the device until they are cleared by the app, Android, or an uninstall. The app includes cache and log cleanup functions for relevant local files. The consent receipt in shared Downloads is not automatically removed by uninstall and can be deleted by you using a file manager.</p>
+          <h3>On the diagnostics service</h3>
+          <p>After a successful submission, the diagnostic record is handled by the developer-managed Supabase project. The current Android source does not define a fixed server-side retention period or provide an in-app server-record deletion control. Clearing app storage, deleting the local consent receipt or uninstalling the app does not delete a diagnostic record already received by the server.</p>
+          <p>For a request concerning a submitted diagnostic record, contact the developer and include enough information to identify the relevant anonymous submission without sending passwords or access tokens. Deletion requests may be subject to technical limitations, legal requirements and the service provider's own retention obligations.</p>
+        </section>
 
-        // Secure cookies are used when the page is served over HTTPS.
-        if (window.location.protocol === "https:") {
-          cookie += "; Secure";
-        }
+        <section class="section" id="security">
+          <p class="section-kicker">08 · Security</p>
+          <h2>Security practices and limitations</h2>
+          <ul>
+            <li>Diagnostic and resource requests are configured to use HTTPS.</li>
+            <li>Diagnostic submission requires a valid anonymous authentication session and recorded policy consent.</li>
+            <li>Session tokens and app preferences are stored in app-private Android storage.</li>
+            <li>Firmware staging and cache data are held in app-private storage unless you explicitly export or share them.</li>
+            <li>USB device access is mediated by Android's USB Host permission flow.</li>
+          </ul>
+          <p>No software, network transmission or storage system can be guaranteed completely secure. Keep Android updated, use trusted firmware sources, protect your device and avoid sharing exported logs that contain information you do not intend to disclose.</p>
+        </section>
 
-        document.cookie = cookie;
+        <section class="section" id="rights">
+          <p class="section-kicker">09 · Your choices</p>
+          <h2>Control and consent</h2>
+          <ul>
+            <li>Review the policy before accepting the in-app consent screen.</li>
+            <li>Do not accept the policy if you do not agree with the diagnostic disclosure and terms.</li>
+            <li>Use Android settings to review notification permissions and app access.</li>
+            <li>Use the app's available consent controls to clear the locally stored consent state and receipt.</li>
+            <li>Clear app storage or uninstall the app to remove app-private data; remember this does not remove server-side diagnostic records or the separate shared Downloads receipt.</li>
+            <li>Choose whether to send an email draft, publish a GitHub issue, or share an exported log.</li>
+          </ul>
+          <p>If you withdraw consent, the app should no longer submit diagnostics while valid consent is absent. Withdrawal does not retroactively erase information already transmitted to the service.</p>
+        </section>
 
-        // Verify that the browser accepted the cookie.
-        return document.cookie
-          .split("; ")
-          .some(function (item) {
-            return item.startsWith(CONSENT_COOKIE + "=");
-          });
-      }
+        <section class="section" id="terms">
+          <p class="section-kicker">10 · Terms of use</p>
+          <h2>Firmware flashing and hardware responsibility</h2>
+          <p>EspDroid Flash is provided as a tool for supported Espressif development hardware. Compatibility depends on the Android device, USB Host implementation, adapter chipset, board revision, target chip and firmware image. A board appearing in a catalogue does not guarantee that every hardware revision or configuration is supported.</p>
+          <h3>Use hardware you are authorized to modify</h3>
+          <p>You may use the application only with hardware you own or are expressly authorized to modify. You are responsible for verifying the target device, firmware origin, image format, flash offsets, partition layout and any security configuration before starting an operation.</p>
+          <h3>Risks of writing firmware</h3>
+          <p>Flashing writes data to non-volatile memory. An incorrect image, incorrect offset, incompatible bootloader or partition table, unstable power, cable failure or interrupted transfer may prevent a board from booting or communicating normally. Recovery may require additional tools, hardware access or specialized knowledge.</p>
+          <h3>Irreversible operations</h3>
+          <p>Some chip security settings and eFuse operations can be irreversible. Do not perform such operations unless you understand the target chip documentation and consequences. The app is not a substitute for official Espressif documentation or hardware-specific instructions.</p>
+          <h3>Safe operation</h3>
+          <ul>
+            <li>Confirm the connected board and selected chip before flashing.</li>
+            <li>Use firmware from a source you trust and verify its intended target and offsets.</li>
+            <li>Use a stable USB OTG adapter, cable and power source.</li>
+            <li>Do not intentionally disconnect the board or interrupt power during erase or write operations.</li>
+            <li>Keep the app in a state that allows its foreground flashing notification and required USB connection to remain active.</li>
+            <li>Review operation results and perform any required board-specific verification.</li>
+          </ul>
+          <h3>Open-source licence</h3>
+          <p>The project source code is distributed under the GNU General Public License version 3.0 (GPL-3.0), as stated in the repository's licence file. Third-party libraries, firmware stub assets and other bundled materials may carry separate notices and licence terms. The GPL licence does not remove the hardware risks described here.</p>
+          <h3>Disclaimer and limitation</h3>
+          <p>The software is provided “AS IS”, without warranties of any kind, to the extent permitted by applicable law. To the extent permitted by law, the developer is not responsible for damage, data loss, device malfunction or other loss arising from misuse, incompatible firmware, incorrect configuration, unstable power or interrupted flashing. Nothing in these terms excludes liability that cannot legally be excluded.</p>
+          <p>Espressif and the names of third-party chip or adapter manufacturers belong to their respective owners. This project is an independent utility and does not claim endorsement by those manufacturers.</p>
+        </section>
 
-      function showSuccess() {
-        statusBanner.classList.add("ready");
+        <section class="section" id="updates">
+          <p class="section-kicker">11 · Changes</p>
+          <h2>Updates to this policy</h2>
+          <p>This policy may be revised when app functionality, data practices, service providers or legal requirements change. The publication date at the top identifies this document's current revision. Material changes to consent-relevant data practices should be reflected in the app's policy version and consent flow before new diagnostic collection takes place.</p>
+          <p>Review this page periodically and before accepting a new policy version. The repository is the authoritative source for the published project files.</p>
+        </section>
 
-        statusBanner.innerHTML = `
-          <div class="success-icon">✓</div>
+        <section class="section" id="contact">
+          <p class="section-kicker">12 · Contact</p>
+          <h2>Questions or privacy requests</h2>
+          <div class="contact-panel">
+            <div>
+              <strong>MD.Nirob · Official-RootDeck</strong>
+              <p>For questions about this policy, diagnostics or a privacy request, contact the developer.</p>
+              <p><a href="mailto:rootdeckdev01@gmail.com">rootdeckdev01@gmail.com</a></p>
+            </div>
+            <a class="button" href="mailto:rootdeckdev01@gmail.com?subject=EspDroid%20Flash%20privacy%20request">Contact developer</a>
+          </div>
+          <p style="margin-top:14px">Project source and issue tracker: <a href="https://github.com/Official-RootDeck/EspDroid_Flash">github.com/Official-RootDeck/EspDroid_Flash</a>.</p>
+        </section>
+      </main>
+    </div>
+  </div>
 
-          <span class="success-title">
-            Privacy Policy Accepted
-          </span>
-
-          <span class="success-description">
-            Your acknowledgement has been saved.
-            You can now close this tab.
-          </span>
-
-          <span class="close-hint">
-            This tab will close automatically if your browser
-            allows it. Otherwise, close it manually.
-          </span>
-        `;
-      }
-
-      function showCookieWarning() {
-        statusBanner.classList.remove("ready");
-
-        statusText.textContent =
-          "Your confirmations were completed, but this browser " +
-          "could not save the consent cookie. Please close this " +
-          "tab and contact the app if the issue persists.";
-      }
-
-      function closeCurrentTab() {
-        // Browsers generally allow window.close() only for windows
-        // opened by JavaScript. Android WebView behavior may differ.
-        try {
-          window.close();
-        } catch (error) {
-          // The success message remains visible as a fallback.
-        }
-      }
-
-      function completeConsent() {
-        if (consentCompleted) return;
-
-        consentCompleted = true;
-
-        const cookieSaved = saveConsentCookie();
-
-        if (!cookieSaved) {
-          consentCompleted = false;
-          showCookieWarning();
-          return;
-        }
-
-        showSuccess();
-
-        // Attempt automatic tab closure after displaying confirmation.
-        setTimeout(function () {
-          closeCurrentTab();
-        }, 1800);
-      }
-
-      function evaluateConsent() {
-        let checkedCount = 0;
-
-        checkboxes.forEach(function (checkbox) {
-          const row = checkbox.closest(".check-row");
-
-          if (checkbox.checked) {
-            checkedCount++;
-            row.classList.add("checked");
-          } else {
-            row.classList.remove("checked");
-          }
-        });
-
-        if (checkedCount === checkboxes.length) {
-          completeConsent();
-        } else {
-          consentCompleted = false;
-
-          statusBanner.classList.remove("ready");
-
-          statusText.textContent =
-            checkedCount + " of " +
-            checkboxes.length +
-            " confirmations completed.";
-        }
-      }
-
-      checkboxes.forEach(function (checkbox) {
-        checkbox.addEventListener(
-          "change",
-          evaluateConsent
-        );
-      });
-
-    })();
-  </script>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>EspDroid Flash · Official-RootDeck</span>
+      <span>Privacy policy and terms · Published 1 January 2027</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
 </body>
-  </html>
+</html>
